@@ -2,6 +2,7 @@ import sqlalchemy as sa
 import sqlalchemy.orm as so
 from omop_alchemy.cdm.model import Concept, Procedure_Occurrence, Measurement
 from omop_semantics.runtime.default_valuesets import runtime
+from ...core.sql import sorted_ids
 
 
 modifier_concept = so.aliased(Concept, name='modifier_concept')
@@ -26,7 +27,7 @@ modified_procedure_join = (
         sa.and_(
             Measurement.modifier_of_field_concept_id==runtime.modifiers.modifier_fields.procedure_occurrence_id,
             Procedure_Occurrence.procedure_occurrence_id==Measurement.modifier_of_event_id,
-            Measurement.measurement_concept_id.in_(runtime.treatment_modifiers.treatment_intent.exact_ids)
+            Measurement.measurement_concept_id.in_(sorted_ids(runtime.treatment_modifiers.treatment_intent.exact_ids))
         ),
         isouter=True
     )

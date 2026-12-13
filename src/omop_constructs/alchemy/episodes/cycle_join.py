@@ -2,6 +2,7 @@ import sqlalchemy as sa
 from omop_semantics.runtime.default_valuesets import runtime
 import sqlalchemy.orm as so
 from omop_alchemy.cdm.model import Concept, Drug_Exposure, Episode, Episode_Event
+from ...core.sql import sorted_ids
 
 drug_concept = so.aliased(Concept, name='drug_concept')
 route_concept = so.aliased(Concept, name='route_concept')
@@ -44,7 +45,7 @@ cycle_join = (
                           regimen.episode_concept_id == runtime.types.treatment_episode_types.treatment_regimen))
     .join(owner, sa.and_(owner.episode_id == regimen.episode_parent_id,
                         owner.person_id == regimen.person_id,
-                        owner.episode_concept_id.in_(runtime.types.disease_episode_types.exact_ids)))
+                        owner.episode_concept_id.in_(sorted_ids(runtime.types.disease_episode_types.exact_ids))))
     .join(cycle_concept, cycle_concept.concept_id==Episode.episode_concept_id)
     .distinct()
     .subquery("distinct_doses")

@@ -34,6 +34,7 @@ from omop_alchemy.toolkit.episodes.derivation import (
 )
 
 from omop_constructs.alchemy.episodes.condition_episode_mv import ConditionEpisodeMV
+from omop_constructs.core.sql import sorted_ids
 
 
 SQLExpr: TypeAlias = ColumnElement[Any] | InstrumentedAttribute[Any]
@@ -506,7 +507,7 @@ def _canonical_event_core(
     if unlinked_predicate is not None:
         query = query.where(unlinked_predicate)
     if concept_ids is not None:
-        query = query.where(concept_column.in_(list(concept_ids)))
+        query = query.where(concept_column.in_(sorted_ids(concept_ids)))
     return query.subquery(name=name)
 
 
