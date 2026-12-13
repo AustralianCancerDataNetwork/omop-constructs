@@ -7,6 +7,7 @@ from omop_alchemy.cdm.model import (
 )
 
 from omop_semantics.runtime.default_valuesets import runtime
+from ...core.sql import sorted_ids
 
 episode_concept = so.aliased(Concept, name="episode_concept")
 
@@ -37,7 +38,7 @@ def get_episode_query(
             episode_concept.concept_id == Episode.episode_concept_id,
             isouter=True,
         )
-        .where(Episode.episode_concept_id.in_(list(episode_concept_ids)))
+        .where(Episode.episode_concept_id.in_(sorted_ids(episode_concept_ids)))
         .subquery(name=name)
     )
 
@@ -124,8 +125,8 @@ def dx_treatment_window(attribution: sa.Subquery, name="dx_treat_window"):
             ),
         )
         .where(
-            Diagnosis.episode_concept_id.in_(runtime.types.disease_episode_types.exact_ids),
-            Regimen.episode_concept_id.in_(runtime.types.treatment_episode_types.exact_ids),
+            Diagnosis.episode_concept_id.in_(sorted_ids(runtime.types.disease_episode_types.exact_ids)),
+            Regimen.episode_concept_id.in_(sorted_ids(runtime.types.treatment_episode_types.exact_ids)),
         )
         .group_by(
             Diagnosis.episode_id,

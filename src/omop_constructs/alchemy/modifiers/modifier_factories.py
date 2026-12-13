@@ -21,6 +21,7 @@ from omop_alchemy.toolkit.analytics.oncology.condition_modifiers import (
     DEFAULT_STAGE_SELECTION,
     preferred_stage_select,
 )
+from omop_constructs.core.sql import sorted_ids
 from omop_alchemy.toolkit.core.modifiers import (
     ModifierColumn,
     ModifierSelectionPolicy,
@@ -63,7 +64,7 @@ ConceptSet = Sequence[int] | sa.Select[Any]
 
 
 def _concept_predicate(concept_ids: ConceptSet) -> sa.ColumnElement[bool]:
-    subset = concept_ids if isinstance(concept_ids, sa.Select) else list(concept_ids)
+    subset = concept_ids if isinstance(concept_ids, sa.Select) else sorted_ids(concept_ids)
     return Measurement.measurement_concept_id.in_(subset)
 
 

@@ -4,6 +4,7 @@ from omop_alchemy.cdm.model import Episode, Concept
 from omop_semantics.runtime.default_valuesets import runtime
 from .treatment_inputs import guarded_procedures
 from ...semantics import registry
+from ...core.sql import sorted_ids
 
 rt_proc_concept = so.aliased(Concept, name='rt_proc_concept')
 fraction_concept = so.aliased(Concept, name='fraction_concept')
@@ -34,9 +35,9 @@ fraction_join = (
                          course.episode_concept_id == runtime.types.treatment_episode_types.treatment_regimen))
     .join(owner, sa.and_(owner.episode_id == course.episode_parent_id,
                         owner.person_id == course.person_id,
-                        owner.episode_concept_id.in_(runtime.types.disease_episode_types.exact_ids)))
+                        owner.episode_concept_id.in_(sorted_ids(runtime.types.disease_episode_types.exact_ids))))
     .join(fraction_concept, fraction_concept.concept_id==Episode.episode_object_concept_id)
-    .filter(guarded_procedures.c.procedure_concept_id.in_(list(registry['rt_procedures'].all_concepts)))
+    .filter(guarded_procedures.c.procedure_concept_id.in_(sorted_ids(registry['rt_procedures'].all_concepts)))
     .distinct()
     .subquery("distinct_fractions")
 )

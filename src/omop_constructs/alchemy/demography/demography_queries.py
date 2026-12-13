@@ -6,6 +6,7 @@ from ...semantics import registry
 
 
 from omop_semantics.runtime.default_valuesets import runtime
+from ...core.sql import sorted_ids
 
 person_postcode = (
     sa.select(
@@ -23,7 +24,7 @@ person_cob = (
         Observation.value_as_concept_id.label("country_of_birth_concept_id"),
     )
     .join(Concept, Concept.concept_id == Observation.value_as_concept_id)
-    .where(Observation.observation_concept_id.in_(list(registry['country_of_birth'].all_concepts)))
+    .where(Observation.observation_concept_id.in_(sorted_ids(registry['country_of_birth'].all_concepts)))
     .subquery()
 )
 

@@ -3,6 +3,7 @@ import sqlalchemy.orm as so
 from omop_alchemy.cdm.model import Episode, Episode_Event, Measurement, Drug_Exposure, Procedure_Occurrence, Concept
 from omop_semantics.runtime.default_valuesets import runtime
 from ...semantics import registry
+from ...core.sql import sorted_ids
 
 intent_concept = so.aliased(Concept, name='intent_concept')
 regimen_or_parent = so.aliased(Episode, name='regimen_or_parent')
@@ -41,7 +42,7 @@ modality_rt = (
         )
     )
     .filter(
-        Procedure_Occurrence.procedure_concept_id.in_(list(registry['rt_procedures'].all_concepts))
+        Procedure_Occurrence.procedure_concept_id.in_(sorted_ids(registry['rt_procedures'].all_concepts))
     )
     .join(Episode, sa.and_(Episode.episode_id == Episode_Event.episode_id,
                           Episode.person_id == Procedure_Occurrence.person_id))
@@ -82,10 +83,10 @@ episode_intent = (
             (regimen_or_parent.episode_concept_id == runtime.types.treatment_episode_types.treatment_regimen,
              regimen_or_parent.episode_parent_id), else_=regimen_or_parent.episode_id),
         intent_owner.person_id == Episode.person_id,
-        intent_owner.episode_concept_id.in_(runtime.types.disease_episode_types.exact_ids),
+        intent_owner.episode_concept_id.in_(sorted_ids(runtime.types.disease_episode_types.exact_ids)),
     ))
     .filter(
-        Measurement.measurement_concept_id.in_(runtime.treatment_modifiers.treatment_intent.exact_ids)
+        Measurement.measurement_concept_id.in_(sorted_ids(runtime.treatment_modifiers.treatment_intent.exact_ids))
     )
     .subquery()
 )
