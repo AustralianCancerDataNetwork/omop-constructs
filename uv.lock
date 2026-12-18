@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12"
 resolution-markers = [
     "python_full_version >= '3.15' and sys_platform == 'win32'",
@@ -1340,7 +1340,7 @@ requires-dist = [
     { name = "mkdocstrings", extras = ["python"], marker = "extra == 'dev'" },
     { name = "oa-configurator", specifier = ">=2.1.0,<3" },
     { name = "omop-alchemy", extras = ["postgres"], specifier = ">=3.0.1,<4" },
-    { name = "omop-semantics", specifier = ">=0.8,<0.12" },
+    { name = "omop-semantics", specifier = ">=0.8,<0.13" },
     { name = "orm-loader", specifier = ">=3.0.0,<4" },
     { name = "pygments", marker = "extra == 'dev'", specifier = ">=2.20.0" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=9.0.3" },
@@ -1354,7 +1354,7 @@ provides-extras = ["dev"]
 
 [[package]]
 name = "omop-semantics"
-version = "0.11.0"
+version = "0.12.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "linkml" },
@@ -1364,9 +1364,9 @@ dependencies = [
     { name = "typing-extensions" },
     { name = "urllib3" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/32/19/97483adf991d5a91fd94aa20358037241b9bb80818f2497b412117c52369/omop_semantics-0.11.0.tar.gz", hash = "sha256:28c5144d9e8cfef69af7693cf844b0c11a7b91692ff15a6e981fe31f5e19faec", size = 316471, upload-time = "2026-12-02T01:33:23.162Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/de/fa/56e98f4ce2ecf3d141c6056ea0a04d92d24fd1bf70089d945eac36c1d085/omop_semantics-0.12.0.tar.gz", hash = "sha256:15476f4dbf9ad2fdb8c6f6f4bae9d4f35bdbbd40b9ecf84731e31d2b65aba723", size = 316913, upload-time = "2026-12-18T04:42:28.595Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e0/cd/b43eb2648c10b37962f979eafb9bf922b501ceddc215aa32173db8d214e4/omop_semantics-0.11.0-py3-none-any.whl", hash = "sha256:4e9d6d069b23a6b3a5c81947f6fdb81a11ab326905ce693efdc3a395a8293eec", size = 104362, upload-time = "2026-12-02T01:33:21.979Z" },
+    { url = "https://files.pythonhosted.org/packages/c9/5c/6a1528fa6f89b79ed444c1322f673dbb1c5b6420995461cd2069d9abe3ef/omop_semantics-0.12.0-py3-none-any.whl", hash = "sha256:8a968baf78ab8e2653bfe561154e184dedd23506a6e746d1636f3279ad02d826", size = 104663, upload-time = "2026-12-18T04:42:26.971Z" },
 ]
 
 [[package]]
