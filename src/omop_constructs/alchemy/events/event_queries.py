@@ -7,7 +7,7 @@ from .event_factories import (
 )
 
 weight_query = measurement_attached_to_condition_episode(
-    concept_ids=[runtime.measurements_numeric.body_size_measurements.weight],
+    concept_ids=runtime.measurements_numeric.body_weight.exact_ids,
     include_cols=[Measurement.value_as_number, Measurement.unit_concept_id],
     name="weight",
     policy=EVENT_CONSTRUCT_ATTACHMENT_POLICY,
@@ -21,7 +21,7 @@ weight_change_query = measurement_attached_to_condition_episode(
 )
 
 height_query = measurement_attached_to_condition_episode(
-    concept_ids=[runtime.measurements_numeric.body_size_measurements.height],
+    concept_ids=runtime.measurements_numeric.body_height.exact_ids,
     include_cols=[Measurement.value_as_number, Measurement.unit_concept_id],
     name="height",
     policy=EVENT_CONSTRUCT_ATTACHMENT_POLICY,
@@ -42,7 +42,7 @@ creatinine_clearance_query = measurement_attached_to_condition_episode(
 )
 
 est_gfr_query = measurement_attached_to_condition_episode(
-    concept_ids=[runtime.measurements_numeric.lab_measurements.egfr],
+    concept_ids=[runtime.measurements_numeric.lab_measurements.estimated_gfr],
     include_cols=[Measurement.value_as_number, Measurement.unit_concept_id],
     name="egfr",
     policy=EVENT_CONSTRUCT_ATTACHMENT_POLICY,

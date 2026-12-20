@@ -16,7 +16,7 @@ classifiers = [
 dependencies = [
     "oa-configurator>=2.1.0,<3",
     "omop-alchemy[postgres]>=3.0.1,<4",
-    "omop-semantics>=0.8,<0.13",
+    "omop-semantics>=1.0,<2",
     "orm-loader>=3.0.0,<4",
     "sqlalchemy>=2.0.45",
 ]
