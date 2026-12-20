@@ -1335,8 +1335,8 @@ prescription × intent measurement. Prescription and intent may be NULL. Dates a
 distinct performed-procedure counts come from the fraction before detail fan-out.
 Recorded course ownership supplies the direct diagnosis and its eligible
 episode-of-care root.
-Current MOSAIQ courses use treatment-regimen episode type 32531; independently
-typed radiotherapy courses (32940) remain separate compatibility work.</p>
+Courses are read from episodes typed <code>treatment_episode_types.treatment_regimen</code>.
+Episodes typed <code>treatment_episode_types.radiotherapy</code> are not yet included.</p>
 <p><strong>Key fields:</strong> <code>condition_episode_id</code>, <code>first_exposure_date</code>, <code>last_exposure_date</code>, <code>course_concept</code>, <code>intent_concept</code>.</p>
 <p><strong>oa-cohorts:</strong> Accessed via <code>RuleTarget.tx_radiotherapy</code> (through <code>ConditionTreatmentEpisode</code>).</p>
 <hr />
