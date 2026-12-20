@@ -255,6 +255,17 @@ def test_windowed_select_shape_is_unchanged(windowed_selects, name, expected):
     assert [column.key for column in windowed_selects[name].c] == expected
 
 
+@pytest.mark.parametrize(
+    ("name", "concept_ids"),
+    [("height_dx", (607590, 3036277)), ("weight_dx", (3025315, 4099154))],
+)
+def test_body_size_views_match_snomed_and_loinc(windowed_selects, name, concept_ids):
+    compiled = windowed_selects[name].select().compile(
+        dialect=postgresql.dialect(), compile_kwargs={"literal_binds": True}
+    )
+    assert f"measurement_concept_id IN {concept_ids}" in str(compiled)
+
+
 def test_every_windowed_select_is_covered(windowed_selects):
     assert set(windowed_selects) == set(WINDOWED_SHAPES)
 
